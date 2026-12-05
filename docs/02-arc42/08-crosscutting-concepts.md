@@ -1,5 +1,7 @@
 # 8. Crosscutting concepts
 
+This section describes the concepts that cut across the building blocks: input checks, errors, caching, data shape and security.
+
 ## Authentication and authorisation
 
 Not applicable: there are no accounts, no login and no roles. The README says "no login required". All API routes are public. Anyone who can reach the server can call them.
@@ -19,7 +21,7 @@ Not applicable: there are no accounts, no login and no roles. The README says "n
 
 - Each upstream adapter catches its own errors, logs them with `console.error`, and returns an empty list. One failing source does not stop the others.
 - `searchPolymarket` catches all errors silently and returns an empty list.
-- The Polymarket adapter runs five page requests together. If any one fails, the whole Polymarket list is empty.
+- The Polymarket adapter runs five page requests together. If any one fails, the whole Polymarket list is empty (see R-08 in [section 11](11-risks-and-technical-debt.md)).
 - Route handlers do not wrap `getAllMarkets`. An unexpected throw there returns a server error.
 - The page shows the error text when the search request fails.
 
@@ -44,15 +46,16 @@ The search route does not cache its results. Each typed query makes one outbound
 
 ## Data model
 
-All markets are converted to one shape, `NormalizedMarket`, in `lib/types.ts`. Prices are probabilities from 0 to 1. The YES price is the main value. The NO price is `1 - YES` for Kalshi and Manifold, and the normalised outcome price for Polymarket.
+All markets are converted to one shape, `NormalizedMarket`, in `lib/types.ts`. Prices are probabilities from 0 to 1. The YES price is the main value. The NO price is `1 - YES` for Kalshi and Manifold, and the normalised outcome price for Polymarket. The class diagram is in [C4 Level 4](../03-c4-model/04-code.md).
 
 ## Security notes
 
 - No secrets are in the repo. The app reads no environment variables.
 - Upstream requests send a `user-agent` header that names the app.
-- React escapes text output. There is no `dangerouslySetInnerHTML` in the components reviewed.
-- Market links come from upstream data. The Manifold link is used as is. See [R-11 in section 11](11-risks-and-technical-debt.md).
+- React escapes text output. There is no `dangerouslySetInnerHTML` in the components.
+- Market links come from upstream data. The Manifold link is used as it is. See R-11 in [section 11](11-risks-and-technical-debt.md).
 - There is no rate limit and no security header setup in the repo.
+- The repo history contains code that was added and later removed. See R-17 in [section 11](11-risks-and-technical-debt.md).
 
 ## Internationalisation
 
@@ -62,6 +65,12 @@ Not applicable beyond the basics: the page is in English (`lang` is `en` in `app
 
 Tailwind CSS utility classes with a custom colour set in `tailwind.config.ts`. Icons come from lucide-react. The layout uses responsive grid classes at the `sm`, `lg` and `xl` breakpoints.
 
+## Testing
+
+No automated test exists. The repo has no test files and no test script. The only check is the manual benchmark in `scripts/benchmark-runner.mjs`, which needs a running server and live upstream APIs (see R-01 in [section 11](11-risks-and-technical-debt.md)).
+
 ## Monitoring
 
-Not applicable beyond the health route: `GET /api/health` returns the total market count and the count per platform. It does not report a failure when a source is empty. See [R-03 in section 11](11-risks-and-technical-debt.md).
+Not applicable beyond the health route: `GET /api/health` returns the total market count and the count per platform. It does not report a failure when a source is empty. See R-03 in [section 11](11-risks-and-technical-debt.md).
+
+**Evidence:** `app/api/search/route.ts`, `app/api/market/[id]/route.ts`, `app/api/health/route.ts`, `lib/match.ts`, `lib/aggregator.ts`, `lib/types.ts`, `lib/useWatchlist.ts`, `lib/format.ts`, `app/layout.tsx`, `tailwind.config.ts`, `app/page.tsx`, `components/`
