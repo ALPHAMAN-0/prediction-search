@@ -6,8 +6,8 @@ This diagram zooms into Predictry and shows its three containers: the web UI tha
 flowchart TB
     user(["<b>End user</b><br/>[Person]<br/>Searches markets in a browser"])
     subgraph boundary ["Predictry [Software System]"]
-        ui["<b>Web UI</b><br/>[Container: React 18 client components, in the browser]<br/>Search page, filters, results, arbitrage and watchlist tabs"]
-        server["<b>Predictry server</b><br/>[Container: Next.js 14 on Node.js]<br/>JSON route handlers, in-memory market cache and source adapters"]
+        ui["<b>Web UI</b><br/>[Container: React 19 client components, in the browser]<br/>Search page, filters, results, arbitrage and watchlist tabs"]
+        server["<b>Predictry server</b><br/>[Container: Next.js 16 on Node.js]<br/>JSON route handlers, in-memory market cache and source adapters"]
         storage[("<b>Browser localStorage</b><br/>[Container: Web Storage]<br/>Watchlist as a JSON array of market IDs")]
     end
     poly["<b>Polymarket Gamma API</b><br/>[External System]<br/>Market lists and public search"]
@@ -35,8 +35,8 @@ flowchart TB
 | Element | Type | Technology | Responsibility |
 |---------|------|------------|----------------|
 | End user | Person | Web browser | Uses the search page |
-| Web UI | Container | React 18, Tailwind CSS, lucide-react | Renders the page and sends search, filter and arbitrage requests. Interactive files start with `"use client"` |
-| Predictry server | Container | Next.js 14 (App Router), Node.js, TypeScript | Serves the JSON API, keeps the merged market list for 60 seconds and calls the three market APIs |
+| Web UI | Container | React 19, Tailwind CSS, lucide-react | Renders the page and sends search, filter and arbitrage requests. Interactive files start with `"use client"` |
+| Predictry server | Container | Next.js 16 (App Router), Node.js, TypeScript | Serves the JSON API, keeps the merged market list for 60 seconds and calls the three market APIs |
 | Browser localStorage | Container (data store) | Web Storage | Keeps the watchlist under the key `predictry:watchlist:v1` |
 | Polymarket Gamma API | External system | HTTPS JSON | Polymarket markets and public search |
 | Kalshi Trade API | External system | HTTPS JSON | Kalshi open markets |

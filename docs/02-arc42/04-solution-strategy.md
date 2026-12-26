@@ -4,7 +4,7 @@ This section explains the main technology choices and how they meet the quality 
 
 | Goal or problem | Approach | Decision |
 |-----------------|----------|----------|
-| Framework: one deployable unit for the page and the JSON API | One Next.js 14 app with the App Router, UI and API in one project, TypeScript in strict mode | [ADR-0002](../04-adr/0002-nextjs-app-router-typescript.md) |
+| Framework: one deployable unit for the page and the JSON API | One Next.js 16 app with the App Router, UI and API in one project, TypeScript in strict mode | [ADR-0002](../04-adr/0002-nextjs-app-router-typescript.md) |
 | Freshness (quality goal 2) | A module-level cache holds the merged market list for 60 seconds. No database | [ADR-0003](../04-adr/0003-in-memory-market-cache.md) |
 | Data sourcing: three platforms, no secrets | Public, keyless market APIs, one adapter file per platform | [ADR-0004](../04-adr/0004-public-market-apis-without-keys.md) |
 | Relevance (quality goal 1) | Token matching, a hand-written synonym table and weighted scores | [ADR-0005](../04-adr/0005-keyword-synonym-scoring-search.md) |

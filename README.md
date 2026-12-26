@@ -29,7 +29,7 @@ Single-platform prediction sites (Polymarket, Kalshi) bury search inside categor
 
 ## Stack
 
-- **Next.js 14** (App Router) + **TypeScript** + **Tailwind CSS**
+- **Next.js 16** (App Router) + **TypeScript** + **Tailwind CSS**
 - Public data sources: Polymarket Gamma API, Kalshi Trade API, Manifold Markets API
 - Zero DB, zero auth — everything runs on the server in-memory with a 60s cache
 

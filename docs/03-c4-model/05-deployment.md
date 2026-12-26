@@ -5,7 +5,7 @@ The repo has no hosting file (no Dockerfile, compose file, `vercel.json`, `netli
 ```mermaid
 flowchart TB
     subgraph machine ["Developer machine [Deployment node: local machine]"]
-        browser["<b>Web UI</b><br/>[Container: React 18 in the browser]<br/>Search page"]
+        browser["<b>Web UI</b><br/>[Container: React 19 in the browser]<br/>Search page"]
         server["<b>Predictry server</b><br/>[Container: Next.js dev server on port 3000]<br/>Route handlers and in-memory market cache"]
     end
     poly["<b>Polymarket Gamma API</b><br/>[External System]"]

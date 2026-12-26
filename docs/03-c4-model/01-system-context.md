@@ -30,7 +30,7 @@ The end user also follows the outbound links on each market card to the market p
 | Element | Type | Technology | Responsibility |
 |---------|------|------------|----------------|
 | End user | Person | Web browser | Searches, filters, compares prices and saves markets to the watchlist |
-| Predictry | Software system | Next.js 14, React 18, TypeScript | Searches and ranks markets from three platforms in one list |
+| Predictry | Software system | Next.js 16, React 19, TypeScript | Searches and ranks markets from three platforms in one list |
 | Polymarket Gamma API | External system | HTTPS JSON | Source of Polymarket market lists and the public text search |
 | Kalshi Trade API | External system | HTTPS JSON | Source of Kalshi open markets |
 | Manifold Markets API | External system | HTTPS JSON | Source of Manifold binary markets |

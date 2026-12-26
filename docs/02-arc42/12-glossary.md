@@ -6,7 +6,7 @@ This section defines the terms used in the code and in these docs, sorted alphab
 |------|------------|
 | ADR | Architecture decision record. A short note on one decision, in MADR format. See [section 9](09-architecture-decisions.md). |
 | Activity boost | A small score bonus for markets with volume. Added only when a market already scores above 6. |
-| App Router | The Next.js 14 routing model. Pages and route handlers live under `app/`. |
+| App Router | The Next.js 16 routing model. Pages and route handlers live under `app/`. |
 | Arbitrage (here) | The same event priced differently on two platforms. The app shows the gap. It does not trade. |
 | ArbitrageGroup | The shape returned for one arbitrage group: fingerprint, canonical title, markets and spread. |
 | arc42 | A template for architecture documentation with 12 sections. This folder is one. |
