@@ -1,11 +1,11 @@
 # arc42 architecture documentation
 
-Predictry is one Next.js 14 application. A React page (the Web UI) calls four route handlers under `app/api`. The handlers fetch public market lists from Polymarket, Kalshi and Manifold Markets. They keep the merged list in memory for 60 seconds and rank the markets with keyword scoring. There is no database and no login. The C4 diagrams that show this are in the [C4 model](../03-c4-model/README.md), and the decisions behind it are in the [ADR index](../04-adr/README.md).
+Predictry is one Next.js 16 application. A React page (the Web UI) calls four route handlers under `app/api`. The handlers fetch public market lists from Polymarket, Kalshi and Manifold Markets. They keep the merged list in memory for 60 seconds and rank the markets with keyword scoring. There is no database and no login. The C4 diagrams that show this are in the [C4 model](../03-c4-model/README.md), and the decisions behind it are in the [ADR index](../04-adr/README.md).
 
 | § | Section | Summary |
 |---|---------|---------|
 | 1 | [Introduction and goals](01-introduction-and-goals.md) | What the search does for a user, and its four quality goals in priority order |
-| 2 | [Architecture constraints](02-architecture-constraints.md) | Next.js 14 and TypeScript, no database, no keys, no login, no test suite |
+| 2 | [Architecture constraints](02-architecture-constraints.md) | Next.js 16 and TypeScript, no database, no keys, no login, no test suite |
 | 3 | [Context and scope](03-context-and-scope.md) | The user and the three market APIs, and what is out of scope |
 | 4 | [Solution strategy](04-solution-strategy.md) | One Next.js app, a 60-second in-memory cache, keyless sources, keyword search |
 | 5 | [Building block view](05-building-block-view.md) | Every source file and its responsibility, with the component tables |

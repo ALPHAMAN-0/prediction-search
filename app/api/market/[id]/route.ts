@@ -6,9 +6,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const id = decodeURIComponent(params.id);
+  const id = decodeURIComponent((await params).id);
   const markets = await getAllMarkets();
   const m = markets.find((x) => x.id === id);
   if (!m) return NextResponse.json({ error: "not found" }, { status: 404 });

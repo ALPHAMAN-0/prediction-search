@@ -6,8 +6,8 @@ This diagram zooms into the two containers that have internal structure: the Pre
 
 ```mermaid
 flowchart TB
-    ui["<b>Web UI</b><br/>[Container: React 18]<br/>Search page and components"]
-    subgraph serverBoundary ["Predictry server [Container: Next.js 14 on Node.js]"]
+    ui["<b>Web UI</b><br/>[Container: React 19]<br/>Search page and components"]
+    subgraph serverBoundary ["Predictry server [Container: Next.js 16 on Node.js]"]
         searchRoute["<b>Search Route</b><br/>[Component: route handler]<br/>Merges, filters, scores and sorts markets for the search"]
         arbRoute["<b>Arbitrage Route</b><br/>[Component: route handler]<br/>Returns up to 50 arbitrage groups"]
         marketRoute["<b>Market Route</b><br/>[Component: route handler]<br/>Returns one market and its arbitrage group, or 404"]
@@ -91,9 +91,9 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    server["<b>Predictry server</b><br/>[Container: Next.js 14 route handlers]"]
+    server["<b>Predictry server</b><br/>[Container: Next.js 16 route handlers]"]
     storage[("<b>Browser localStorage</b><br/>[Container: Web Storage]")]
-    subgraph uiBoundary ["Web UI [Container: React 18 client components]"]
+    subgraph uiBoundary ["Web UI [Container: React 19 client components]"]
         home["<b>Home Page</b><br/>[Component: client component]<br/>Holds the query, tabs and filter state and loads results"]
         searchBar["<b>Search Bar</b><br/>[Component: React]<br/>Search input, Enter to search, suggestion chips, slash key focuses it"]
         filters["<b>Filters</b><br/>[Component: React]<br/>Platform, category, YES range and closing time"]

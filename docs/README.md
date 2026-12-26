@@ -1,6 +1,6 @@
 # Predictry: documentation
 
-Predictry (package name `prediction-search`) is one search bar across prediction markets. It searches Polymarket, Kalshi and Manifold Markets and shows prices side by side. The app is a Next.js 14 and TypeScript project with no database and no login.
+Predictry (package name `prediction-search`) is one search bar across prediction markets. It searches Polymarket, Kalshi and Manifold Markets and shows prices side by side. The app is a Next.js 16 and TypeScript project with no database and no login.
 
 ## The five pillars
 

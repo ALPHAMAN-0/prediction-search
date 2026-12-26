@@ -12,3 +12,7 @@ node_modules
 .puku-cli
 .idea
 *.log
+
+# env files (never commit real values)
+.env*
+!.env.example

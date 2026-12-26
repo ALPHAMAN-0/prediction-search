@@ -6,7 +6,7 @@ This section lists the technical, organisational and convention limits that shap
 
 | Constraint | Background / evidence |
 |------------|-----------------------|
-| Framework: Next.js 14.2.15 with the App Router. React 18 and TypeScript 5. | `package.json` |
+| Framework: Next.js 16.5.3 with the App Router. React 19 and TypeScript 5. | `package.json` |
 | Language mode: TypeScript strict mode. | `tsconfig.json` |
 | Runtime: route handlers set `runtime` to `nodejs`. The API is not an edge function. | `app/api/search/route.ts` |
 | Dynamic routes: route handlers set `dynamic` to `force-dynamic`. Responses are not statically cached. | `app/api/search/route.ts` |
